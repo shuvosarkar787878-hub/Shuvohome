@@ -1,0 +1,109 @@
+:root {
+            --bg-primary: #0b1410;
+            --bg-elevated: rgba(17, 28, 23, 0.72);
+            --text-cream: #f6f1e7;
+            --text-muted: #b7c4bc;
+            --accent-brass: #e2a856;
+            --accent-terracotta: #c84b31;
+            --accent-pond: #2dd4bf;
+            --border-glass: rgba(246, 241, 231, 0.14);
+        }
+
+        body.mood-golden {
+            --bg-primary: #0b1410;
+            --bg-elevated: rgba(18, 28, 22, 0.74);
+            --accent-brass: #e2a856;
+            --accent-terracotta: #c84b31;
+            --accent-pond: #2dd4bf;
+            --border-glass: rgba(226, 168, 86, 0.22);
+        }
+
+        body.mood-monsoon {
+            --bg-primary: #081316;
+            --bg-elevated: rgba(12, 26, 31, 0.76);
+            --accent-brass: #38bdf8;
+            --accent-terracotta: #d97757;
+            --accent-pond: #2dd4bf;
+            --border-glass: rgba(56, 189, 248, 0.22);
+        }
+
+        body.mood-starlit {
+            --bg-primary: #070b12;
+            --bg-elevated: rgba(13, 19, 32, 0.78);
+            --accent-brass: #f3c677;
+            --accent-terracotta: #c84b31;
+            --accent-pond: #5eead4;
+            --border-glass: rgba(243, 198, 119, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-cream);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: clip;
+            transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        section[id], footer {
+            scroll-margin-top: clamp(5.5rem, 10vw, 7rem);
+        }
+
+        .hero-display {
+            font-size: clamp(2.75rem, 6.8vw, 5.5rem);
+            line-height: 0.96;
+            letter-spacing: -0.02em;
+        }
+
+        .section-display {
+            font-size: clamp(2rem, 4.5vw, 3.6rem);
+            line-height: 1.04;
+            letter-spacing: -0.015em;
+        }
+
+        .glass-editorial {
+            background: var(--bg-elevated);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(246, 241, 231, 0.08);
+            transition: background 0.6s ease, border-color 0.6s ease, transform 0.3s ease;
+        }
+
+        .glass-frosted-stat {
+            background: linear-gradient(145deg, rgba(246, 241, 231, 0.11), rgba(17, 28, 23, 0.55));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(246, 241, 231, 0.16);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #satkhiraMap {
+            background: #09120e;
+            touch-action: pan-x pan-y;
+        }
+
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-tip {
+            background: #111c17;
+            color: #f6f1e7;
+            border: 1px solid rgba(226, 168, 86, 0.35);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
